@@ -3,7 +3,9 @@ const JWT_SECRET = require('../config');
 
 function auth(req,res,next){
     try {
-        const token = req.headers.authorization.split(' ')[1];
+        const token =  req.cookies.token;
+        console.log("token is",token);
+        
         const data = jwt.verify(token, JWT_SECRET);
         console.log(data);
         

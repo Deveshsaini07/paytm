@@ -6,6 +6,6 @@ const {Balance} = require('./balance.js');
 const { Transfer } = require('./transfer.js');
 
 router.get('/balance',auth,Balance);
-router.post('/transfer',auth,Transfer);
+router.post('/transfer/:id',auth,Transfer);
 
 module.exports = router;

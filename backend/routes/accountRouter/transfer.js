@@ -1,10 +1,14 @@
+const { default: mongoose } = require('mongoose');
 const {Account, User}  = require('../../db');
 
 async function Transfer(req,res){
     try {
-        let {to,amount} = req.body;
-        amount = parseInt(amount);
+        const to = req.params.id;
+        const {amount} = req.body;
+        // amount = parseInt(amount);
         console.log(to,amount);
+        console.log("control is in tranfer on backend");
+        
         
         const userId = req.userId
         if(!to || !amount){
@@ -32,12 +36,15 @@ async function Transfer(req,res){
             return;
         }
         //update balnce
+        const session = await mongoose.startSession();
+        session.startTransaction();
         await Account.findByIdAndUpdate(otherUser._id,{
             $inc:{balance:amount}
-        })
+        }).session(session);
         await Account.findByIdAndUpdate(currentUser._id,{
             $inc:{balance:-amount}
-        })
+        }).session(session);
+        await session.commitTransaction();
         res.status(200).json({
             msg:"success"
         })

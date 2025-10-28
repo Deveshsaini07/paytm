@@ -24,9 +24,12 @@ async function SignIn(req,res){
         const userId = data._id;
         
         const token = jwt.sign( {userId} , JWT_SECRET);
-        
+        res.cookie('token',token,{
+            httpOnly: true,
+            sameSite: true,
+        })
         res.status(200).json({
-            token:token
+            msg:"logged in successfully"
         })
         return;
     }
